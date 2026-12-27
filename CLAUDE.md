@@ -1,8 +1,8 @@
-# APPNAME
+# 买东西 Let's Shop
 
 A free game on FreeGameStore.
 
-- Subdomain: `APPNAME.freegamestore.online`
+- Subdomain: `买东西 Let's Shop.freegamestore.online`
 - Dev: `pnpm install && pnpm dev`
 - Build: `pnpm build`
 - Deploy: `git push origin main` (auto-deploys to R2 via GitHub Actions)

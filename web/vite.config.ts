@@ -41,9 +41,9 @@ export default defineConfig({
       // field passes through to the emitted manifest.webmanifest; browsers
       // ignore unknown members.
       manifest: {
-        name: "APPNAME",
-        short_name: "APPNAME",
-        description: "APPNAME — free forever",
+        name: "买东西 Let\'s Shop",
+        short_name: "买东西 Let\'s Shop",
+        description: "买东西 Let\'s Shop — free forever",
         start_url: "/",
         display: "standalone",
         background_color: "#0f0f0f",

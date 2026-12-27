@@ -39,6 +39,8 @@ const Rules = ({ l }: { l: Lang }) => (
 export default function App() {
   const [l, setL] = useState<Lang>(firstLang);
   const [save, setSave] = useState<Save>(() => load(read(KEY)) ?? newSave());
+  // The game changes its save as it plays, seed included, so only a counter may start a new screen.
+  const [run, setRun] = useState(0);
   const [money, setMoney] = useState(save.money);
   const [ask, setAsk] = useState(false);
   const change = useCallback((s: Save) => { write(KEY, JSON.stringify(s)); setMoney(s.money); }, []);
@@ -56,8 +58,8 @@ export default function App() {
         />
       }
     >
-      <Play key={save.seed} save={save} l={l} change={change} />
-      <GameConfirm open={ask} title={TEXT.again[l]} message={TEXT.lose[l]} confirmLabel={TEXT.yes[l]} cancelLabel={TEXT.no[l]} variant="danger" onCancel={() => setAsk(false)} onConfirm={() => { const s = newSave(); setAsk(false); setSave(s); change(s); }} />
+      <Play key={run} save={save} l={l} change={change} />
+      <GameConfirm open={ask} title={TEXT.again[l]} message={TEXT.lose[l]} confirmLabel={TEXT.yes[l]} cancelLabel={TEXT.no[l]} variant="danger" onCancel={() => setAsk(false)} onConfirm={() => { const s = newSave(); setAsk(false); setSave(s); setRun(run + 1); change(s); }} />
     </GameShell>
   );
 }

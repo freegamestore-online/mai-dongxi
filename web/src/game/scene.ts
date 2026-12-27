@@ -8,10 +8,12 @@ export function sky(ui: Ui, r: R) {
   g.fillStyle = s; g.fillRect(r.x, r.y, r.w, r.h);
   g.fillStyle = dark ? "rgba(255,255,255,.7)" : "rgba(255,255,255,.85)";
   if (dark) { for (let i = 0; i < 24; i++) { g.beginPath(); g.arc(r.x + ((i * 97) % 100) / 100 * r.w, r.y + ((i * 41) % 100) / 100 * r.h * 0.6, 1.2 + (i % 3) * 0.5, 0, 7); g.fill(); } return; }
+  g.save(); g.beginPath(); g.rect(r.x, r.y, r.w, r.h); g.clip();
   for (let i = 0; i < 3; i++) {
     const x = r.x + ((i * 0.37 * r.w + t * 6 * u) % (r.w + 120 * u)) - 60 * u, y = r.y + (24 + i * 34) * u;
     g.beginPath(); for (const [a, b, c] of [[0, 0, 15], [17, -6, 18], [36, 1, 14]] as const) { g.moveTo(x + a * u + c * u, y + b * u); g.arc(x + a * u, y + b * u, c * u, 0, 7); } g.fill();
   }
+  g.restore();
 }
 
 export function awning(g: G, r: R, hue: string, n = 6) {

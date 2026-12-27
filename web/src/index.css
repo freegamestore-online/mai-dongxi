@@ -31,7 +31,7 @@
   --accent: #c0304c;
   --accent-soft: #ffe0e0;
   --radius: 1rem;
-  font-family: "Manrope", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-family: "Manrope", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {

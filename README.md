@@ -1,14 +1,16 @@
-# template-game-canvas
+# 买东西 Let's Shop
 
-## Mobile viewport defaults
+A free game about running a little clothes shop and spending what you earn. Live at https://mai-dongxi.freegamestore.online
 
-The app starts at device width with page zoom restricted by the viewport meta tag
-and `touch-action: pan-x pan-y` in `web/src/index.css`. The root clips horizontal
-page overflow; vertical scrolling and explicit inner scrollers remain available.
-Keep layouts responsive at 320px and put wide tables/carousels in their own scroll
-containers. Maps and game canvases can handle their own gestures.
+- Put clothes on your shelf, open up, and show each customer what they ask for.
+- Hearts raise the shop's level, which adds shoes, then accessories, then pretty things to sell.
+- Spend the coins in four shops with new goods every day. Try things on, or haggle.
+- The market sells cheap bundles to sell on.
+- One colour and one style are in fashion each day. Wear three things that match and show off for a prize.
+- Put the prettiest things on show at home.
 
-These defaults also apply when launched from the home screen. Browser or accessibility
-settings can override zoom restrictions. FGS compliance requires the viewport zoom
-restriction; provide game-level zoom controls for maps or images instead of removing
-it. Keep the app's text-size controls available.
+Chinese and English, light and dark, phone to tablet, either way up. Coins are pretend. The game is saved on the device.
+
+## Work on it
+
+`pnpm install && pnpm dev`, `pnpm test`, `pnpm build`
